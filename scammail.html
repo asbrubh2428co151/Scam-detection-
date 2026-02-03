@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Email Detective</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.6s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-in-right {
+      animation: slideInRight 0.6s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-in-bottom {
+      animation: slideInBottom 0.6s ease-out;
+    }
+
+    @keyframes slideInBottom {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-in-top {
+      animation: slideInTop 0.6s ease-out;
+    }
+
+    @keyframes slideInTop {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bounce-in {
+      animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.3); }
+      50% { opacity: 1; transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    .floating-shield {
+      animation: floatingShield 3s ease-in-out infinite;
+    }
+
+    @keyframes floatingShield {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .glow-on-hover {
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .glow-on-hover:hover {
+      box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .gradient-border {
+      border: 2px solid transparent;
+      background: linear-gradient(135deg, #1e293b, #1e293b) padding-box,
+                  linear-gradient(135deg, #8b5cf6, #ec4899) border-box;
+    }
+
+    .pulse-animation {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .risk-meter {
+      transition: all 0.5s ease;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    .warning-badge {
+      animation: warningPulse 1.5s infinite;
+    }
+
+    @keyframes warningPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .input-focus {
+      transition: all 0.3s ease;
+    }
+
+    .input-focus:focus {
+      transform: scale(1.02);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+    }
+
+    .feature-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 4px;
+      animation: bounceIn 0.6s ease-out;
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
+    }
+
+    .stat-card-1 {
+      background: linear-gradient(135deg, #8b5cf6 10%, #6d28d9 100%);
+    }
+
+    .stat-card-2 {
+      background: linear-gradient(135deg, #ec4899 10%, #db2777 100%);
+    }
+
+    .stat-card-3 {
+      background: linear-gradient(135deg, #06b6d4 10%, #0891b2 100%);
+    }
+
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 3px solid white;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Login Page -->
+   <div id="login-page" class="h-full flex items-center justify-center px-6">
+    <div class="max-w-md w-full slide-in-bottom">
+     <div class="text-center mb-8 floating-shield">
+      <svg class="w-20 h-20 mx-auto mb-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" /> <path d="M12 15V9m0 0a3 3 0 10-6 0m6 0a3 3 0 016 0" />
+      </svg>
+      <h1 id="login-title" class="mb-2"></h1>
+      <p id="login-tagline" class="opacity-80"></p>
+     </div>
+     <div class="card-hover rounded-2xl p-8 shadow-xl">
+      <h2 class="text-2xl font-bold mb-6 text-center">Welcome Back</h2>
+      <form id="login-form" onsubmit="return false;">
+       <div class="mb-4"><label for="login-email" class="block mb-2 font-medium">Email Address</label> <input type="email" id="login-email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+       </div>
+       <div class="mb-4"><label for="login-username" class="block mb-2 font-medium">Username</label> <input type="text" id="login-username" placeholder="Enter your username" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+       </div>
+       <div class="mb-6"><label for="login-password" class="block mb-2 font-medium">Password</label> <input type="password" id="login-password" placeholder="Enter your password" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required minlength="6">
+       </div><button type="submit" id="login-button" class="w-full py-4 rounded-lg font-semibold transition-all transform hover:scale-105 glow-on-hover"> Login to Dashboard </button>
+      </form>
+      <p class="text-center mt-4 text-sm opacity-70">Your data is secure and encrypted</p>
+     </div>
+     <div class="mt-6 flex justify-center gap-2 flex-wrap"><span class="feature-badge" style="animation-delay: 0.2s;">🤖 AI-Powered</span> <span class="feature-badge" style="animation-delay: 0.3s;">🔒 100% Secure</span> <span class="feature-badge" style="animation-delay: 0.4s;">⚡ Instant Results</span>
+     </div>
+    </div>
+   </div><!-- Dashboard Page -->
+   <div id="dashboard-page" class="h-full hidden">
+    <header class="p-6 border-b-2 slide-in-top">
+     <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="flex items-center">
+       <svg class="w-10 h-10 mr-3" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" /> <path d="M12 15V9m0 0a3 3 0 10-6 0m6 0a3 3 0 016 0" />
+       </svg>
+       <h1 id="dashboard-title" class="text-2xl font-bold"></h1>
+      </div>
+      <div class="flex items-center space-x-4"><span class="font-medium">👤 <span id="user-display"></span></span> <button id="logout-button" class="px-4 py-2 rounded-lg font-medium transition-all transform hover:scale-105"> Logout </button>
+      </div>
+     </div>
+    </header>
+    <main class="max-w-6xl mx-auto px-6 py-8">
+     <div class="mb-8 slide-in-left">
+      <h2 class="text-3xl font-bold mb-2">Your Security Dashboard</h2>
+      <p class="opacity-70">Track your email security analysis and stay protected</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="card-hover rounded-xl p-6 shadow-lg slide-in-left stat-card-1" style="animation-delay: 0.1s; color: white;">
+       <div class="flex items-center justify-between mb-4">
+        <div style="width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+         📊
+        </div><span class="text-3xl font-bold" id="emails-analyzed">0</span>
+       </div>
+       <h3 class="font-semibold text-lg">Emails Analyzed</h3>
+       <p class="text-sm opacity-90 mt-1">Total scans performed</p>
+      </div>
+      <div class="card-hover rounded-xl p-6 shadow-lg slide-in-left stat-card-2" style="animation-delay: 0.2s; color: white;">
+       <div class="flex items-center justify-between mb-4">
+        <div style="width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+         🚨
+        </div><span class="text-3xl font-bold" id="threats-detected">0</span>
+       </div>
+       <h3 class="font-semibold text-lg">Threats Detected</h3>
+       <p class="text-sm opacity-90 mt-1">Scams blocked</p>
+      </div>
+      <div class="card-hover rounded-xl p-6 shadow-lg slide-in-left stat-card-3" style="animation-delay: 0.3s; color: white;">
+       <div class="flex items-center justify-between mb-4">
+        <div style="width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+         🛡️
+        </div><span class="text-3xl font-bold" id="protection-score">100%</span>
+       </div>
+       <h3 class="font-semibold text-lg">Protection Score</h3>
+       <p class="text-sm opacity-90 mt-1">Your safety rating</p>
+      </div>
+     </div>
+     <div class="mb-8 slide-in-right">
+      <h3 class="text-2xl font-bold mb-4">Quick Actions</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"><button id="analyze-new-btn" class="card-hover rounded-xl p-6 text-left border-2 transition-all transform hover:scale-105">
+        <div class="text-3xl mb-3">
+         📧
+        </div><h4 class="font-semibold mb-1">Analyze Email</h4><p class="text-sm opacity-70">Check for scams</p></button> <button id="check-url-btn-dashboard" class="card-hover rounded-xl p-6 text-left border-2 transition-all transform hover:scale-105">
+        <div class="text-3xl mb-3">
+         🔗
+        </div><h4 class="font-semibold mb-1">Check URL</h4><p class="text-sm opacity-70">Verify link safety</p></button> <button id="verify-sender-btn" class="card-hover rounded-xl p-6 text-left border-2 transition-all transform hover:scale-105">
+        <div class="text-3xl mb-3">
+         👤
+        </div><h4 class="font-semibold mb-1">Verify Sender</h4><p class="text-sm opacity-70">Check authenticity</p></button> <button id="learn-more-btn" class="card-hover rounded-xl p-6 text-left border-2 transition-all transform hover:scale-105">
+        <div class="text-3xl mb-3">
+         📚
+        </div><h4 class="font-semibold mb-1">Learn More</h4><p class="text-sm opacity-70">Security tips</p></button>
+      </div>
+     </div>
+     <div class="slide-in-bottom">
+      <h3 class="text-2xl font-bold mb-4">Recent Activity</h3>
+      <div id="recent-activity" class="space-y-3 rounded-xl p-6 shadow-lg">
+      </div>
+     </div>
+    </main>
+   </div><!-- Main App -->
+   <div id="main-app" class="hidden">
+    <div class="text-center mb-6"><button id="back-to-dashboard" class="px-6 py-2 rounded-lg font-medium transition-all transform hover:scale-105"> ← Back to Dashboard </button>
+    </div>
+    <header class="py-8 px-6 text-center">
+     <div class="flex items-center justify-center mb-3">
+      <svg class="w-12 h-12 mr-3 floating-shield" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" /> <path d="M12 15V9m0 0a3 3 0 10-6 0m6 0a3 3 0 016 0" />
+      </svg>
+      <h1 id="app-title" class="m-0"></h1>
+     </div>
+     <p id="app-tagline" class="m-0 opacity-80"></p>
+    </header>
+    <nav class="flex justify-center mb-8 px-6">
+     <div class="inline-flex rounded-lg p-1 shadow-lg" role="tablist"><button class="tab-button px-6 py-3 rounded-md transition-all" data-tab="analyzer" role="tab" aria-selected="true"> 📧 Analyzer </button> <button class="tab-button px-6 py-3 rounded-md transition-all" data-tab="url-checker" role="tab" aria-selected="false"> 🔗 URL Checker </button> <button class="tab-button px-6 py-3 rounded-md transition-all" data-tab="sender" role="tab" aria-selected="false"> 👤 Sender Verify </button> <button class="tab-button px-6 py-3 rounded-md transition-all" data-tab="education" role="tab" aria-selected="false"> 📚 Learn </button>
+     </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-6 pb-12">
+     <div id="analyzer" class="tab-content active fade-in" role="tabpanel">
+      <div class="rounded-2xl p-8 mb-6 shadow-lg card-hover">
+       <h2 class="mb-4">Email Content Analysis</h2>
+       <form id="email-form" onsubmit="return false;">
+        <div class="mb-4"><label for="sender-email" class="block mb-2 font-medium">Sender Email Address</label> <input type="email" id="sender-email" placeholder="sender@example.com" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+        </div>
+        <div class="mb-4"><label for="email-subject" class="block mb-2 font-medium">Email Subject</label> <input type="text" id="email-subject" placeholder="Enter email subject line" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+        </div>
+        <div class="mb-6"><label for="email-body" class="block mb-2 font-medium">Email Body</label> <textarea id="email-body" rows="6" placeholder="Paste the full email content here..." class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all resize-none input-focus" required></textarea>
+        </div><button type="submit" id="analyze-btn" class="w-full py-4 rounded-lg font-semibold transition-all transform glow-on-hover"> <span id="analyze-btn-text"></span> </button>
+       </form>
+      </div>
+      <div id="results" class="rounded-2xl p-8 hidden bounce-in shadow-lg">
+       <h2 class="mb-6">Analysis Results</h2>
+       <div class="mb-8">
+        <div class="flex justify-between items-center mb-3"><span class="font-semibold">Risk Level</span> <span id="risk-percentage" class="font-bold"></span>
+        </div>
+        <div class="h-4 rounded-full overflow-hidden">
+         <div id="risk-bar" class="risk-meter h-full rounded-full transition-all"></div>
+        </div>
+        <p id="risk-label" class="mt-2 font-medium"></p>
+       </div>
+       <div id="warning-flags" class="mb-6"></div>
+       <div class="rounded-lg p-4 mb-4 card-hover">
+        <h3 class="font-semibold mb-3">🚩 Detected Issues</h3>
+        <ul id="issues-list" class="space-y-2"></ul>
+       </div>
+       <div class="rounded-lg p-4 card-hover">
+        <h3 class="font-semibold mb-3">💡 Recommendations</h3>
+        <ul id="recommendations-list" class="space-y-2"></ul>
+       </div>
+      </div>
+     </div>
+     <div id="url-checker" class="tab-content" role="tabpanel">
+      <div class="rounded-2xl p-8 shadow-lg card-hover">
+       <h2 class="mb-4">URL Safety Checker</h2>
+       <p class="mb-6 opacity-80">Check if a link from an email is safe before clicking it</p>
+       <form id="url-form" onsubmit="return false;">
+        <div class="mb-6"><label for="url-input" class="block mb-2 font-medium">Enter URL or Link</label> <input type="url" id="url-input" placeholder="https://example.com/suspicious-link" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+        </div><button type="submit" id="check-url-btn" class="w-full py-4 rounded-lg font-semibold transition-all transform glow-on-hover"> <span id="check-btn-text"></span> </button>
+       </form>
+       <div id="url-results" class="mt-6 hidden bounce-in">
+        <div class="rounded-lg p-6 card-hover">
+         <div class="flex items-start mb-4"><span id="url-status-icon" class="mr-3 text-3xl"></span>
+          <div class="flex-1">
+           <h3 id="url-status-title" class="font-bold mb-2"></h3>
+           <p id="url-status-message"></p>
+          </div>
+         </div>
+         <div id="url-details" class="mt-4 pt-4 border-t-2"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="sender" class="tab-content" role="tabpanel">
+      <div class="rounded-2xl p-8 shadow-lg card-hover">
+       <h2 class="mb-4">Sender Verification</h2>
+       <p class="mb-6 opacity-80">Verify if the sender's email address is legitimate</p>
+       <form id="sender-form" onsubmit="return false;">
+        <div class="mb-4"><label for="verify-email" class="block mb-2 font-medium">Email Address to Verify</label> <input type="email" id="verify-email" placeholder="sender@company.com" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+        </div>
+        <div class="mb-6"><label for="claimed-company" class="block mb-2 font-medium">Claimed Company/Organization</label> <input type="text" id="claimed-company" placeholder="e.g., PayPal, Amazon, Bank Name" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all input-focus" required>
+        </div><button type="submit" id="verify-btn" class="w-full py-4 rounded-lg font-semibold transition-all transform glow-on-hover"> <span id="verify-btn-text"></span> </button>
+       </form>
+       <div id="sender-results" class="mt-6 hidden bounce-in">
+        <div class="rounded-lg p-6 card-hover">
+         <div class="flex items-start mb-4"><span id="sender-status-icon" class="mr-3 text-3xl"></span>
+          <div class="flex-1">
+           <h3 id="sender-status-title" class="font-bold mb-2"></h3>
+           <p id="sender-status-message"></p>
+          </div>
+         </div>
+         <div id="sender-warnings" class="mt-4"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="education" class="tab-content" role="tabpanel">
+      <div class="rounded-2xl p-8 shadow-lg">
+       <h2 class="mb-6">Common Scam Tactics</h2>
+       <div class="space-y-4">
+        <div class="rounded-lg p-6 border-l-4 card-hover slide-in-left" style="animation-delay: 0.1s;">
+         <h3 class="font-bold mb-2">⚠️ Urgency &amp; Threats</h3>
+         <p class="opacity-90">Scammers create false urgency like "Your account will be closed in 24 hours!" to pressure you into acting without thinking.</p>
+        </div>
+        <div class="rounded-lg p-6 border-l-4 card-hover slide-in-left" style="animation-delay: 0.2s;">
+         <h3 class="font-bold mb-2">💰 Too Good to Be True</h3>
+         <p class="opacity-90">Promises of large sums of money, prizes, or unbelievable deals are classic bait to steal your information or money.</p>
+        </div>
+        <div class="rounded-lg p-6 border-l-4 card-hover slide-in-left" style="animation-delay: 0.3s;">
+         <h3 class="font-bold mb-2">🔗 Suspicious Links</h3>
+         <p class="opacity-90">Hover over links to see the real destination. Scammers use URLs that look similar to legitimate sites (like "paypa1.com" instead of "paypal.com").</p>
+        </div>
+        <div class="rounded-lg p-6 border-l-4 card-hover slide-in-left" style="animation-delay: 0.4s;">
+         <h3 class="font-bold mb-2">📧 Spoofed Addresses</h3>
+         <p class="opacity-90">The display name might say "PayPal Security" but the actual email address is something random like "noreply@suspicious-domain.xyz".</p>
+        </div>
+        <div class="rounded-lg p-6 border-l-4 card-hover slide-in-left" style="animation-delay: 0.5s;">
+         <h3 class="font-bold mb-2">🎣 Personal Information Requests</h3>
+         <p class="opacity-90">Legitimate companies never ask for passwords, social security numbers, or full credit card details via email.</p>
+        </div>
+        <div class="rounded-lg p-6 border-l-4 card-hover slide-in-left" style="animation-delay: 0.6s;">
+         <h3 class="font-bold mb-2">✍️ Poor Grammar &amp; Spelling</h3>
+         <p class="opacity-90">Many scam emails contain obvious spelling mistakes, grammatical errors, or awkward phrasing.</p>
+        </div>
+       </div>
+       <div class="mt-8 rounded-lg p-6 card-hover slide-in-bottom">
+        <h3 class="font-bold mb-3">✅ Stay Safe Checklist</h3>
+        <ul class="space-y-2">
+         <li class="flex items-start"><span class="mr-2">•</span> <span>Always verify sender email addresses carefully</span></li>
+         <li class="flex items-start"><span class="mr-2">•</span> <span>Never click links in suspicious emails - go directly to the official website</span></li>
+         <li class="flex items-start"><span class="mr-2">•</span> <span>Enable two-factor authentication on important accounts</span></li>
+         <li class="flex items-start"><span class="mr-2">•</span> <span>Contact the company directly using official channels if unsure</span></li>
+         <li class="flex items-start"><span class="mr-2">•</span> <span>Trust your instincts - if something feels off, it probably is</span></li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <script>
+    let currentUser = null;
+    let userStats = {
+      emailsAnalyzed: 0,
+      threatsDetected: 0,
+      recentActivity: []
+    };
+
+    const defaultConfig = {
+      background_color: '#0f172a',
+      surface_color: '#1e293b',
+      text_color: '#e2e8f0',
+      primary_action_color: '#8b5cf6',
+      secondary_action_color: '#ec4899',
+      app_title: 'Scam Email Detective',
+      app_tagline: 'Protect yourself from email scams with smart analysis',
+      analyze_button: 'Analyze Email',
+      check_button: 'Check URL Safety',
+      verify_button: 'Verify Sender',
+      font_family: 'system-ui',
+      font_size: 16
+    };
+
+    showLogin();
+
+    async function onConfigChange(config) {
+      const appWrapper = document.getElementById('app-wrapper');
+      const header = document.querySelector('#main-app header');
+      const surfaces = document.querySelectorAll('[class*="rounded-2xl"], [class*="rounded-lg"], [class*="rounded-xl"]');
+      const tabButtons = document.querySelectorAll('.tab-button');
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      appWrapper.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      appWrapper.style.color = config.text_color || defaultConfig.text_color;
+      
+      if (header) {
+        header.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+        const headerSvg = header.querySelector('svg');
+        if (headerSvg) headerSvg.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      }
+      
+      const loginTitle = document.getElementById('login-title');
+      if (loginTitle) {
+        loginTitle.textContent = config.app_title || defaultConfig.app_title;
+        loginTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        loginTitle.style.fontSize = `${baseSize * 2}px`;
+        loginTitle.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      }
+      
+      const loginTagline = document.getElementById('login-tagline');
+      if (loginTagline) {
+        loginTagline.textContent = config.app_tagline || defaultConfig.app_tagline;
+        loginTagline.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        loginTagline.style.fontSize = `${baseSize}px`;
+      }
+
+      const loginPageSvg = document.querySelector('#login-page svg');
+      if (loginPageSvg) loginPageSvg.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      
+      const loginButton = document.getElementById('login-button');
+      if (loginButton) {
+        loginButton.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+        loginButton.style.color = config.surface_color || defaultConfig.surface_color;
+      }
+      
+      const dashboardTitle = document.getElementById('dashboard-title');
+      if (dashboardTitle) {
+        dashboardTitle.textContent = config.app_title || defaultConfig.app_title;
+        dashboardTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        dashboardTitle.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      }
+      
+      const dashboardHeader = document.querySelector('#dashboard-page header');
+      if (dashboardHeader) {
+        dashboardHeader.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+        dashboardHeader.style.borderColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+        const dashboardHeaderSvg = dashboardHeader.querySelector('svg');
+        if (dashboardHeaderSvg) dashboardHeaderSvg.style.color = config.primary_action_color || defaultConfig.primary_action_color;
+      }
+      
+      const logoutButton = document.getElementById('logout-button');
+      if (logoutButton) {
+        logoutButton.style.backgroundColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+        logoutButton.style.color = config.surface_color || defaultConfig.surface_color;
+      }
+
+      const dashboardCards = document.querySelectorAll('#dashboard-page .rounded-xl');
+      dashboardCards.forEach(card => {
+        card.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+        card.style.color = config.text_color || defaultConfig.text_color;
+      });
+
+      const quickActionButtons = document.querySelectorAll('#analyze-new-btn, #check-url-btn-dashboard, #verify-sender-btn, #learn-more-btn');
+      quickActionButtons.forEach(btn => {
+        btn.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+        btn.style.color = config.text_color || defaultConfig.text_color;
+        btn.style.border = `2px solid ${config.secondary_action_color || defaultConfig.secondary_action_color}`;
+      });
+
+      const backButton = document.getElementById('back-to-dashboard');
+      if (backButton) {
+        backButton.style.backgroundColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+        backButton.style.color = config.surface_color || defaultConfig.surface_color;
+      }
+
+      const appTitle = document.getElementById('app-title');
+      if (appTitle) {
+        appTitle.textContent = config.app_title || defaultConfig.app_title;
+        appTitle.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        appTitle.style.fontSize = `${baseSize * 2}px`;
+      }
+      
+      const appTagline = document.getElementById('app-tagline');
+      if (appTagline) {
+        appTagline.textContent = config.app_tagline || defaultConfig.app_tagline;
+        appTagline.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        appTagline.style.fontSize = `${baseSize}px`;
+      }
+      
+      const analyzeBtnText = document.getElementById('analyze-btn-text');
+      if (analyzeBtnText) analyzeBtnText.textContent = config.analyze_button || defaultConfig.analyze_button;
+      
+      const checkBtnText = document.getElementById('check-btn-text');
+      if (checkBtnText) checkBtnText.textContent = config.check_button || defaultConfig.check_button;
+      
+      const verifyBtnText = document.getElementById('verify-btn-text');
+      if (verifyBtnText) verifyBtnText.textContent = config.verify_button || defaultConfig.verify_button;
+
+      surfaces.forEach(surface => {
+        surface.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+        surface.style.color = config.text_color || defaultConfig.text_color;
+      });
+
+      tabButtons.forEach(button => {
+        button.style.color = config.text_color || defaultConfig.text_color;
+        if (button.classList.contains('active')) {
+          button.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+          button.style.color = config.surface_color || defaultConfig.surface_color;
+        } else {
+          button.style.backgroundColor = 'transparent';
+        }
+      });
+
+      const nav = document.querySelector('nav > div');
+      if (nav) nav.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+
+      const primaryButtons = document.querySelectorAll('#analyze-btn, #check-url-btn, #verify-btn');
+      primaryButtons.forEach(btn => {
+        btn.style.backgroundColor = config.primary_action_color || defaultConfig.primary_action_color;
+        btn.style.color = config.surface_color || defaultConfig.surface_color;
+        btn.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        btn.style.fontSize = `${baseSize}px`;
+      });
+
+      const inputs = document.querySelectorAll('input, textarea');
+      inputs.forEach(input => {
+        input.style.borderColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+        input.style.color = config.text_color || defaultConfig.text_color;
+        input.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        input.style.fontSize = `${baseSize * 0.9}px`;
+      });
+
+      const headings = document.querySelectorAll('h2, h3, h4');
+      headings.forEach(heading => {
+        heading.style.color = config.text_color || defaultConfig.text_color;
+        heading.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        const isH2 = heading.tagName === 'H2';
+        const isH3 = heading.tagName === 'H3';
+        heading.style.fontSize = `${baseSize * (isH2 ? 1.5 : isH3 ? 1.25 : 1.1)}px`;
+      });
+
+      const labels = document.querySelectorAll('label');
+      labels.forEach(label => {
+        label.style.color = config.text_color || defaultConfig.text_color;
+        label.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        label.style.fontSize = `${baseSize * 0.9}px`;
+      });
+
+      const paragraphs = document.querySelectorAll('p, li, span');
+      paragraphs.forEach(p => {
+        p.style.fontFamily = `${customFont}, ${baseFontStack}`;
+        p.style.fontSize = `${baseSize}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['app_title', config.app_title || defaultConfig.app_title],
+          ['app_tagline', config.app_tagline || defaultConfig.app_tagline],
+          ['analyze_button', config.analyze_button || defaultConfig.analyze_button],
+          ['check_button', config.check_button || defaultConfig.check_button],
+          ['verify_button', config.verify_button || defaultConfig.verify_button]
+        ])
+      });
+
+      onConfigChange(window.elementSdk.config);
+    }
+
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const targetTab = button.dataset.tab;
+        
+        tabButtons.forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+        
+        button.classList.add('active');
+        button.setAttribute('aria-selected', 'true');
+        
+        tabContents.forEach(content => {
+          content.classList.remove('active');
+        });
+        
+        document.getElementById(targetTab).classList.add('active');
+        
+        if (window.elementSdk) {
+          onConfigChange(window.elementSdk.config);
+        }
+      });
+    });
+
+    document.getElementById('email-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const senderEmail = document.getElementById('sender-email').value;
+      const subject = document.getElementById('email-subject').value;
+      const body = document.getElementById('email-body').value;
+      
+      analyzeEmail(senderEmail, subject, body);
+    });
+
+    function analyzeEmail(sender, subject, body) {
+      const issues = [];
+      const recommendations = [];
+      let riskScore = 0;
+      
+      const urgencyWords = ['urgent', 'immediately', 'act now', 'limited time', 'expire', 'suspended', 'verify now', 'confirm now'];
+      const moneyWords = ['won', 'prize', 'lottery', 'inheritance', 'million', 'reward', 'refund'];
+      const suspiciousWords = ['click here', 'update payment', 'verify account', 'confirm identity', 'social security', 'password'];
+      
+      const content = (subject + ' ' + body).toLowerCase();
+      
+      if (urgencyWords.some(word => content.includes(word))) {
+        riskScore += 20;
+        issues.push('Contains urgency-creating language');
+        recommendations.push('Legitimate companies rarely demand immediate action');
+      }
+      
+      if (moneyWords.some(word => content.includes(word))) {
+        riskScore += 25;
+        issues.push('Promises money or prizes');
+        recommendations.push('Be extremely cautious of unexpected financial offers');
+      }
+      
+      if (suspiciousWords.some(word => content.includes(word))) {
+        riskScore += 20;
+        issues.push('Requests sensitive information or account verification');
+        recommendations.push('Never provide personal information via email links');
+      }
+      
+      const urlPattern = /(https?:\/\/[^\s]+)/g;
+      const urls = body.match(urlPattern);
+      if (urls && urls.length > 0) {
+        const suspiciousDomains = urls.filter(url => {
+          const domain = url.toLowerCase();
+          return domain.includes('.xyz') || domain.includes('.tk') || 
+                 domain.match(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/) ||
+                 domain.split('.').length > 4;
+        });
+        
+        if (suspiciousDomains.length > 0) {
+          riskScore += 25;
+          issues.push('Contains suspicious URLs or domains');
+          recommendations.push('Verify links by hovering before clicking');
+        }
+      }
+      
+      const senderDomain = sender.split('@')[1];
+      const commonDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com'];
+      if (subject.toLowerCase().includes('paypal') || subject.toLowerCase().includes('bank') || 
+          subject.toLowerCase().includes('amazon')) {
+        if (commonDomains.includes(senderDomain)) {
+          riskScore += 30;
+          issues.push('Sender domain does not match claimed organization');
+          recommendations.push('Check if sender email matches the official company domain');
+        }
+      }
+      
+      const spellingIssues = /\b(recieve|priviledge|occured|seperate|definately)\b/i.test(body);
+      if (spellingIssues || body.match(/[A-Z]{5,}/)) {
+        riskScore += 10;
+        issues.push('Contains spelling errors or unusual formatting');
+        recommendations.push('Professional companies use proper grammar and spelling');
+      }
+      
+      displayResults(riskScore, issues, recommendations);
+    }
+
+    function displayResults(riskScore, issues, recommendations) {
+      const resultsDiv = document.getElementById('results');
+      const riskBar = document.getElementById('risk-bar');
+      const riskPercentage = document.getElementById('risk-percentage');
+      const riskLabel = document.getElementById('risk-label');
+      const warningFlags = document.getElementById('warning-flags');
+      const issuesList = document.getElementById('issues-list');
+      const recommendationsList = document.getElementById('recommendations-list');
+      
+      resultsDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      
+      riskScore = Math.min(riskScore, 100);
+      riskPercentage.textContent = riskScore + '%';
+      riskBar.style.width = riskScore + '%';
+      
+      if (riskScore < 30) {
+        riskBar.style.backgroundColor = '#10b981';
+        riskLabel.textContent = '✅ Low Risk - Appears safe';
+        riskLabel.style.color = '#10b981';
+        warningFlags.innerHTML = '<div class="rounded-lg p-4" style="background-color: #d1fae5; border-left: 4px solid #10b981;"><p class="font-semibold" style="color: #065f46;">This email appears relatively safe, but always stay vigilant.</p></div>';
+      } else if (riskScore < 60) {
+        riskBar.style.backgroundColor = '#f59e0b';
+        riskLabel.textContent = '⚠️ Medium Risk - Be cautious';
+        riskLabel.style.color = '#f59e0b';
+        warningFlags.innerHTML = '<div class="warning-badge rounded-lg p-4" style="background-color: #fef3c7; border-left: 4px solid #f59e0b;"><p class="font-semibold" style="color: #92400e;">⚠️ WARNING: This email shows several red flags. Proceed with extreme caution.</p></div>';
+      } else {
+        riskBar.style.backgroundColor = '#ef4444';
+        riskLabel.textContent = '🚨 High Risk - Likely a scam';
+        riskLabel.style.color = '#ef4444';
+        warningFlags.innerHTML = '<div class="warning-badge rounded-lg p-4" style="background-color: #fee2e2; border-left: 4px solid #ef4444;"><p class="font-semibold" style="color: #991b1b;">🚨 DANGER: This email is very likely a scam. Do not click any links or provide information.</p></div>';
+      }
+      
+      issuesList.innerHTML = '';
+      if (issues.length === 0) {
+        issuesList.innerHTML = '<li>No major red flags detected</li>';
+      } else {
+        issues.forEach(issue => {
+          const li = document.createElement('li');
+          li.textContent = '• ' + issue;
+          issuesList.appendChild(li);
+        });
+      }
+      
+      recommendationsList.innerHTML = '';
+      recommendations.forEach(rec => {
+        const li = document.createElement('li');
+        li.textContent = '• ' + rec;
+        recommendationsList.appendChild(li);
+      });
+      
+      if (recommendations.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = '• Always verify sender identity before responding';
+        recommendationsList.appendChild(li);
+      }
+    }
+
+    document.getElementById('url-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = document.getElementById('url-input').value;
+      checkURL(url);
+    });
+
+    function checkURL(url) {
+      const resultsDiv = document.getElementById('url-results');
+      const statusIcon = document.getElementById('url-status-icon');
+      const statusTitle = document.getElementById('url-status-title');
+      const statusMessage = document.getElementById('url-status-message');
+      const urlDetails = document.getElementById('url-details');
+      
+      resultsDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      
+      let isSafe = true;
+      const warnings = [];
+      
+      try {
+        const urlObj = new URL(url);
+        
+        if (urlObj.protocol !== 'https:') {
+          isSafe = false;
+          warnings.push('URL does not use secure HTTPS protocol');
+        }
+        
+        const suspiciousTLDs = ['.xyz', '.tk', '.ml', '.ga', '.cf', '.top'];
+        if (suspiciousTLDs.some(tld => urlObj.hostname.endsWith(tld))) {
+          isSafe = false;
+          warnings.push('Domain uses a top-level domain commonly associated with scams');
+        }
+        
+        if (urlObj.hostname.match(/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/)) {
+          isSafe = false;
+          warnings.push('URL uses an IP address instead of a domain name');
+        }
+        
+        const subdomainCount = urlObj.hostname.split('.').length - 2;
+        if (subdomainCount > 2) {
+          isSafe = false;
+          warnings.push('URL has an unusual number of subdomains');
+        }
+        
+        const homoglyphs = /[а-яА-Я]/.test(urlObj.hostname);
+        if (homoglyphs) {
+          isSafe = false;
+          warnings.push('Domain may contain homoglyph characters (look-alike letters)');
+        }
+        
+        if (isSafe && warnings.length === 0) {
+          statusIcon.textContent = '✅';
+          statusTitle.textContent = 'URL Appears Safe';
+          statusTitle.style.color = '#10b981';
+          statusMessage.textContent = 'This URL passed our basic safety checks. However, always verify the destination matches your expectations before clicking.';
+          urlDetails.innerHTML = `
+            <p class="mb-2"><strong>Domain:</strong> ${urlObj.hostname}</p>
+            <p class="mb-2"><strong>Protocol:</strong> ${urlObj.protocol}</p>
+            <p class="opacity-80">Remember: Even safe-looking URLs can lead to malicious content. Always be cautious.</p>
+          `;
+        } else {
+          statusIcon.textContent = '⚠️';
+          statusTitle.textContent = 'Potential Safety Concerns';
+          statusTitle.style.color = '#f59e0b';
+          statusMessage.textContent = 'This URL has characteristics commonly seen in phishing or scam attempts.';
+          
+          let warningsHTML = '<p class="font-semibold mb-2">Warnings:</p><ul class="space-y-1">';
+          warnings.forEach(warning => {
+            warningsHTML += `<li class="opacity-90">• ${warning}</li>`;
+          });
+          warningsHTML += '</ul>';
+          warningsHTML += `<p class="mt-4 opacity-80"><strong>Domain:</strong> ${urlObj.hostname}</p>`;
+          
+          urlDetails.innerHTML = warningsHTML;
+        }
+        
+      } catch (error) {
+        statusIcon.textContent = '❌';
+        statusTitle.textContent = 'Invalid URL';
+        statusTitle.style.color = '#ef4444';
+        statusMessage.textContent = 'The provided text is not a valid URL format.';
+        urlDetails.innerHTML = '<p class="opacity-80">Please check the URL and try again.</p>';
+      }
+    }
+
+    document.getElementById('sender-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('verify-email').value;
+      const company = document.getElementById('claimed-company').value;
+      verifySender(email, company);
+    });
+
+    function verifySender(email, company) {
+      const resultsDiv = document.getElementById('sender-results');
+      const statusIcon = document.getElementById('sender-status-icon');
+      const statusTitle = document.getElementById('sender-status-title');
+      const statusMessage = document.getElementById('sender-status-message');
+      const warningsDiv = document.getElementById('sender-warnings');
+      
+      resultsDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      
+      const domain = email.split('@')[1].toLowerCase();
+      const companyLower = company.toLowerCase();
+      const warnings = [];
+      
+      const commonDomains = {
+        'paypal': ['paypal.com'],
+        'amazon': ['amazon.com'],
+        'bank': ['.bank'],
+        'microsoft': ['microsoft.com'],
+        'apple': ['apple.com', 'icloud.com'],
+        'google': ['google.com', 'gmail.com']
+      };
+      
+      let isLegit = false;
+      for (const [key, domains] of Object.entries(commonDomains)) {
+        if (companyLower.includes(key)) {
+          isLegit = domains.some(validDomain => domain.endsWith(validDomain));
+          if (!isLegit) {
+            warnings.push(`Email domain "${domain}" does not match official ${company} domains`);
+          }
+          break;
+        }
+      }
+      
+      const freeEmailDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'aol.com'];
+      if (freeEmailDomains.includes(domain) && companyLower !== 'gmail' && companyLower !== 'yahoo') {
+        warnings.push('Official companies rarely use free email services');
+        isLegit = false;
+      }
+      
+      if (domain.split('.').length > 3) {
+        warnings.push('Domain has an unusual structure with multiple subdomains');
+        isLegit = false;
+      }
+      
+      const suspiciousTLDs = ['.xyz', '.tk', '.ml', '.ga', '.cf'];
+      if (suspiciousTLDs.some(tld => domain.endsWith(tld))) {
+        warnings.push('Domain uses a top-level domain commonly used in scams');
+        isLegit = false;
+      }
+      
+      if (warnings.length === 0 && isLegit) {
+        statusIcon.textContent = '✅';
+        statusTitle.textContent = 'Sender Appears Legitimate';
+        statusTitle.style.color = '#10b981';
+        statusMessage.textContent = `The email domain matches expected patterns for ${company}. However, always verify unexpected emails by contacting the company directly.`;
+        warningsDiv.innerHTML = '';
+      } else if (warnings.length > 0) {
+        statusIcon.textContent = '⚠️';
+        statusTitle.textContent = 'Suspicious Sender';
+        statusTitle.style.color = '#ef4444';
+        statusMessage.textContent = `This email address shows signs of potential spoofing or impersonation.`;
+        
+        let warningsHTML = '<div class="mt-4 pt-4 border-t-2"><p class="font-semibold mb-3">Red Flags Detected:</p><ul class="space-y-2">';
+        warnings.forEach(warning => {
+          warningsHTML += `<li class="opacity-90">• ${warning}</li>`;
+        });
+        warningsHTML += '</ul>';
+        warningsHTML += '<p class="mt-4 p-3 rounded" style="background-color: rgba(239, 68, 68, 0.1);"><strong>Recommendation:</strong> Do not respond to this email. Contact ' + company + ' directly using their official website or phone number.</p></div>';
+        
+        warningsDiv.innerHTML = warningsHTML;
+      } else {
+        statusIcon.textContent = '❓';
+        statusTitle.textContent = 'Unable to Verify';
+        statusTitle.style.color = '#f59e0b';
+        statusMessage.textContent = 'Could not definitively verify this sender. Proceed with caution and verify through official channels.';
+        warningsDiv.innerHTML = '<div class="mt-4 pt-4 border-t-2"><p class="opacity-80">When in doubt, always contact the company directly using contact information from their official website.</p></div>';
+      }
+    }
+
+    function showLogin() {
+      document.getElementById('login-page').classList.remove('hidden');
+      document.getElementById('dashboard-page').classList.add('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+    }
+
+    function showDashboard() {
+      document.getElementById('login-page').classList.add('hidden');
+      document.getElementById('dashboard-page').classList.remove('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+      updateDashboardStats();
+    }
+
+    function showMainApp(tab = 'analyzer') {
+      document.getElementById('login-page').classList.add('hidden');
+      document.getElementById('dashboard-page').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      
+      tabButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      
+      tabContents.forEach(content => {
+        content.classList.remove('active');
+      });
+      
+      const targetButton = document.querySelector(`[data-tab="${tab}"]`);
+      if (targetButton) {
+        targetButton.classList.add('active');
+        targetButton.setAttribute('aria-selected', 'true');
+      }
+      
+      document.getElementById(tab).classList.add('active');
+      
+      if (window.elementSdk) {
+        onConfigChange(window.elementSdk.config);
+      }
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('emails-analyzed').textContent = userStats.emailsAnalyzed;
+      document.getElementById('threats-detected').textContent = userStats.threatsDetected;
+      
+      const protectionScore = userStats.emailsAnalyzed > 0 
+        ? Math.max(70, 100 - (userStats.threatsDetected / userStats.emailsAnalyzed * 30)).toFixed(0)
+        : 100;
+      document.getElementById('protection-score').textContent = protectionScore + '%';
+      
+      const activityDiv = document.getElementById('recent-activity');
+      if (userStats.recentActivity.length === 0) {
+        activityDiv.innerHTML = `
+          <div class="p-4 rounded-lg border-l-4 opacity-50">
+            <p class="font-medium">No activity yet</p>
+            <p class="text-sm opacity-70">Start analyzing emails to see your history here</p>
+          </div>
+        `;
+      } else {
+        activityDiv.innerHTML = userStats.recentActivity.slice(0, 5).map(activity => `
+          <div class="p-4 rounded-lg border-l-4 card-hover" style="border-color: ${activity.isScam ? '#ef4444' : '#10b981'}">
+            <div class="flex justify-between items-start">
+              <div class="flex-1">
+                <p class="font-medium">${activity.type}</p>
+                <p class="text-sm opacity-70 mt-1">${activity.description}</p>
+              </div>
+              <span class="text-sm opacity-70">${activity.time}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const username = document.getElementById('login-username').value;
+      const password = document.getElementById('login-password').value;
+      
+      if (email && username && password) {
+        if (password.length < 6) {
+          const loginButton = document.getElementById('login-button');
+          loginButton.textContent = 'Password must be at least 6 characters';
+          loginButton.style.backgroundColor = '#ef4444';
+          setTimeout(() => {
+            loginButton.textContent = 'Login to Dashboard';
+            if (window.elementSdk) {
+              loginButton.style.backgroundColor = window.elementSdk.config.primary_action_color || defaultConfig.primary_action_color;
+            }
+          }, 2000);
+          return;
+        }
+        currentUser = { email, username };
+        document.getElementById('user-display').textContent = username;
+        showDashboard();
+      }
+    });
+
+    document.getElementById('logout-button').addEventListener('click', () => {
+      currentUser = null;
+      userStats = {
+        emailsAnalyzed: 0,
+        threatsDetected: 0,
+        recentActivity: []
+      };
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      showLogin();
+    });
+
+    document.getElementById('back-to-dashboard').addEventListener('click', () => {
+      showDashboard();
+    });
+
+    document.getElementById('analyze-new-btn').addEventListener('click', () => {
+      showMainApp('analyzer');
+    });
+
+    document.getElementById('check-url-btn-dashboard').addEventListener('click', () => {
+      showMainApp('url-checker');
+    });
+
+    document.getElementById('verify-sender-btn').addEventListener('click', () => {
+      showMainApp('sender');
+    });
+
+    document.getElementById('learn-more-btn').addEventListener('click', () => {
+      showMainApp('education');
+    });
+
+    const originalAnalyzeEmail = analyzeEmail;
+    analyzeEmail = function(sender, subject, body) {
+      originalAnalyzeEmail(sender, subject, body);
+      
+      userStats.emailsAnalyzed++;
+      
+      const content = (subject + ' ' + body).toLowerCase();
+      const urgencyWords = ['urgent', 'immediately', 'act now', 'limited time', 'expire', 'suspended'];
+      const moneyWords = ['won', 'prize', 'lottery', 'inheritance', 'million', 'reward'];
+      const suspiciousWords = ['click here', 'update payment', 'verify account', 'confirm identity'];
+      
+      const isScam = urgencyWords.some(word => content.includes(word)) || 
+                     moneyWords.some(word => content.includes(word)) ||
+                     suspiciousWords.some(word => content.includes(word));
+      
+      if (isScam) {
+        userStats.threatsDetected++;
+      }
+      
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      userStats.recentActivity.unshift({
+        type: '📧 Email Analysis',
+        description: `Analyzed email from ${sender}`,
+        time: timeStr,
+        isScam: isScam
+      });
+      
+      if (userStats.recentActivity.length > 10) {
+        userStats.recentActivity = userStats.recentActivity.slice(0, 10);
+      }
+    };
+
+    if (window.elementSdk) {
+      tabButtons[0].classList.add('active');
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9af7115b128b3e1c',t:'MTc2NTk4MTI5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
